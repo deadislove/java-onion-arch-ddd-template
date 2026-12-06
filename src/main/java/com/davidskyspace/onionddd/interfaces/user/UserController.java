@@ -21,17 +21,11 @@ import com.davidskyspace.onionddd.domain.model.request.UserRequestModel;
 import com.davidskyspace.onionddd.domain.model.response.UserResponseModel;
 
 /**
- * Lives directly under {@code interfaces/user}, matching the NestJS template's
- * placement of {@code user.controller.ts} next to {@code user.module.ts} under
- * {@code interfaces/user/} (spec section 2). Delegates every operation straight to
- * {@link UserApplicationService}; no business rule lives here.
- *
- * <p>The local {@link #handleUsernameTaken(IllegalStateException)} handler translates
- * the Domain Service's invariant violation into {@code 409 Conflict}. This is
- * intentionally a controller-local {@code @ExceptionHandler}, not a global
- * {@code @RestControllerAdvice}: a unified response envelope + global exception
- * handler is still an open backlog item (spec section 8), same gap the original
- * NestJS template leaves open.
+ * Delegates every operation straight to {@link UserApplicationService}; no business
+ * rule lives here. {@link #handleUsernameTaken(IllegalStateException)} is a
+ * controller-local {@code @ExceptionHandler} rather than a global
+ * {@code @RestControllerAdvice} — a unified exception handler is still a backlog item,
+ * see CONTRIBUTING.md.
  */
 @RestController
 @RequestMapping("/api/users")

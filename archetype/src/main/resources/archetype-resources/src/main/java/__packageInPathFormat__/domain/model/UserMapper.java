@@ -6,18 +6,9 @@ import ${package}.domain.model.response.UserResponseModel;
 import ${package}.domain.model.vo.UserValueObject;
 
 /**
- * Hand-written converter between the four User shapes (spec section 3.3): Entity,
- * Value Object, Request Model, Response Model. MapStruct is listed as a future
- * replacement (spec section 8); a hand-written mapper keeps this template
- * dependency-light for now, same tradeoff {@code java-hex-arch-template}'s
- * {@code UserEntityMapper} makes.
- *
- * <p>Equivalent to the scattered {@code plainToInstance(...)} calls in the NestJS
- * template's {@code application/services/user.services.ts}, centralized here instead.
- * {@link #toValueObject(UserRequestModel)} is where the whitelist step happens: a
- * {@link UserValueObject} can only be built from exactly {@code username}/{@code email}/
- * {@code password}, mirroring {@code plainToInstance(UserValueObject, request, {
- * excludeExtraneousValues: true })}.
+ * Hand-written converter between the four User shapes: Entity, Value Object, Request
+ * Model, Response Model. A future MapStruct swap is tracked in CONTRIBUTING.md; this
+ * keeps the template dependency-light for now.
  */
 public final class UserMapper {
 

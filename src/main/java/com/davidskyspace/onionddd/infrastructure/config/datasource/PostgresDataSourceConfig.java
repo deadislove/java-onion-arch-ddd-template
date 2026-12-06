@@ -7,11 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
-/**
- * {@code postgres} profile {@link DataSource}, equivalent to the NestJS template's
- * {@code infrastructure/database/postgresql.database.ts} ({@code PostgresDatabase})
- * (spec section 3.4/5).
- */
+/** {@code postgres} profile {@link DataSource}. */
 @Configuration
 public class PostgresDataSourceConfig {
 

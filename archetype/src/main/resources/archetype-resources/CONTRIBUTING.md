@@ -47,8 +47,7 @@ the delivery mechanism changed from REST to a CLI or a scheduled job?"**
 Reviewers should push back on PRs that add `if`/validation branches to
 `UserApplicationService` that look like business rules rather than
 orchestration — that's exactly the drift this template's layering exists to
-prevent (spec section 3.1, and section 8's first backlog item: turning this
-into a durable review checklist).
+prevent.
 
 Other conventions to keep:
 

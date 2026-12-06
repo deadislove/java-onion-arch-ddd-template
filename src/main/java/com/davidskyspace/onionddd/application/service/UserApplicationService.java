@@ -13,12 +13,9 @@ import com.davidskyspace.onionddd.domain.repository.UserRepository;
 import com.davidskyspace.onionddd.domain.service.UserDomainService;
 
 /**
- * Application Service: process orchestration and DTO conversion only, no business
- * invariants (spec section 3.1). {@code createUser} delegates the "username already
- * taken" rule to {@link UserDomainService} rather than re-implementing it here — that
- * delegation is the whole point of splitting this class from the Domain Service.
- * Equivalent to the NestJS template's {@code application/services/user.services.ts}
- * ({@code UserService}).
+ * Process orchestration and DTO conversion only — no business invariants here.
+ * {@code createUser} hands the "username already taken" check to
+ * {@link UserDomainService} instead of re-implementing it.
  */
 @Service
 public class UserApplicationService {
@@ -33,7 +30,7 @@ public class UserApplicationService {
 
     public UserResponseModel createUser(UserRequestModel request) {
         User newUser = UserMapper.toDomain(request);
-        User saved = userDomainService.registerUser(newUser); // business rule delegated to the Domain Service
+        User saved = userDomainService.registerUser(newUser);
         return UserMapper.toResponse(saved);
     }
 

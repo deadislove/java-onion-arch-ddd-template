@@ -4,8 +4,7 @@ import ${package}.domain.model.entity.User;
 
 /**
  * Hand-written domain &lt;-&gt; JPA entity mapper, the one class in {@code infrastructure}
- * allowed to see both {@link User} and {@link UserJpaEntity}. Referenced directly in
- * spec section 3.2's {@code UserRepositoryImpl} code sample.
+ * allowed to see both {@link User} and {@link UserJpaEntity}.
  */
 public class UserEntityMapper {
 

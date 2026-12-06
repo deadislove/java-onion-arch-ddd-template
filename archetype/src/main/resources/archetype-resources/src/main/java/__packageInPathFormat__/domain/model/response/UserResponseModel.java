@@ -1,14 +1,9 @@
 package ${package}.domain.model.response;
 
 /**
- * Controller output. Equivalent to the NestJS template's
- * {@code domain/Models/response/user.response.ts} ({@code UserResponseModel}).
- *
- * <p>Deliberate deviation from the NestJS reference: the original's response model
- * carries {@code username}/{@code password}/{@code email} and omits {@code id}; this
- * port includes {@code id} (callers need it to address {@code GET /api/users/{id}})
- * and drops {@code password} (never echo credentials back to a client, demo template
- * or not). Field selection is still the Response Model's job, same as the reference.
+ * Controller output. Carries {@code id} (so {@code GET /api/users/{id}} is
+ * addressable) and deliberately drops {@code password} — never echo credentials back
+ * to a client.
  */
 public class UserResponseModel {
 

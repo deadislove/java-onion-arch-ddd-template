@@ -10,17 +10,16 @@ ${symbol_pound}${symbol_pound} Why only one domain
 
 Unlike `java-hex-arch-template` (which ships `User` and `Product`, with `Product`
 calling `User` to demonstrate cross-domain collaboration), this template ships only
-`User`. Spec section 7 names this explicitly as a limitation: there's no worked
-example here of how two Domain Services collaborate across an aggregate boundary
-(e.g. an order-placement rule that needs to check a user's credit limit, which would
-need either a direct call from `OrderDomainService` into `UserDomainService`, or a
-Domain Event). Building a second domain and deciding how its Domain Service talks to
-`UserDomainService` is deliberately left as backlog (spec section 8, item 2).
+`User`. That's a known limitation: there's no worked example here of how two Domain
+Services collaborate across an aggregate boundary (e.g. an order-placement rule that
+needs to check a user's credit limit, which would need either a direct call from
+`OrderDomainService` into `UserDomainService`, or a Domain Event). Building a second
+domain and deciding how its Domain Service talks to `UserDomainService` is
+deliberately left as backlog — see `CONTRIBUTING.md`.
 
 ${symbol_pound}${symbol_pound} User
 
-A `User` is an account with a username, a password, and an email — the demo schema
-from spec section 4:
+A `User` is an account with a username, a password, and an email — the demo schema:
 
 ```sql
 CREATE TABLE "user" (
@@ -47,9 +46,8 @@ Invariants:
 What's deliberately absent, same reasoning as the other templates in this family:
 
 - **No real credential handling.** `password` is stored as plain text with no
-  hashing, no login endpoint, no session/token issuance. This column exists only to
-  mirror the NestJS reference template's demo schema (spec section 4); see
-  `SECURITY.md`'s Scope Notes before treating this as a real account system.
+  hashing, no login endpoint, no session/token issuance. See `SECURITY.md`'s Scope
+  Notes before treating this as a real account system.
 - **No roles or permissions.**
 - **No soft delete, audit trail, or versioning.** There's no delete endpoint at all in
   this template's `UserController`; the NestJS reference's own `UserController` only
@@ -71,8 +69,7 @@ it just created or looked up. This Java port deliberately changes that shape:
 
 The Value Object (`UserValueObject`) still demonstrates the reference's whitelist
 idea faithfully: its constructor only accepts `username`/`email`/`password`, with no
-way to carry an `id` through it, mirroring `plainToInstance(UserValueObject, source, {
-excludeExtraneousValues: true })`. `UserMapper.toDomain(UserRequestModel)` routes
+way to carry an `id` through it. `UserMapper.toDomain(UserRequestModel)` routes
 through it on the way to building a `User` entity, so the whitelist step is exercised
 on every `createUser` call, not left as dead code.
 

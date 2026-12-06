@@ -3,11 +3,7 @@ package com.davidskyspace.onionddd.domain.model.request;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
-/**
- * Controller input. Equivalent to the NestJS template's
- * {@code domain/Models/reqeust/user.request.ts} ({@code UserRequestModel}); the Java
- * package name fixes the original's {@code reqeust} typo (spec section 2).
- */
+/** Controller input. */
 public class UserRequestModel {
 
     @NotBlank(message = "username must not be blank")

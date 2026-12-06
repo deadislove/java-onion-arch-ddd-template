@@ -8,19 +8,10 @@ import ${package}.domain.model.entity.User;
 import ${package}.domain.repository.UserRepository;
 
 /**
- * Domain Service: holds only invariants that stay true regardless of delivery
- * mechanism (REST today, a CLI or scheduled job tomorrow) — spec section 3.1's test
- * for what belongs here versus in
- * {@link ${package}.application.service.UserApplicationService}.
- * "A username can't be registered twice" is exactly that kind of rule, which is why it
- * lives here and not in the Application Service's {@code createUser} orchestration.
- *
- * <p>This Domain Service / Application Service split is this template's defining trait
- * among the five Java templates in this family: {@code java-clean-arch-template} has
- * only a flat use-case layer, and {@code java-hex-arch-template} /
- * {@code java-modular-monolith-template} have only a single {@code @Service} per
- * domain (spec section 7). Equivalent to the NestJS template's
- * {@code domain/services/userDomain.service.ts} ({@code UserDomainServices.RegisterUser}).
+ * Holds only invariants that stay true no matter the delivery mechanism — REST today,
+ * a CLI or scheduled job tomorrow. "A username can't be registered twice" is that kind
+ * of rule, which is why it lives here rather than in
+ * {@link ${package}.application.service.UserApplicationService}'s orchestration.
  */
 @Component
 public class UserDomainService {

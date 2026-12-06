@@ -15,26 +15,24 @@ flat `@Service`.
 
 ## Design Principles
 
-- **Domain Service vs. Application Service, as two distinct layers.** This is the one
-  thing this template does differently from every other template in this family:
-  `java-clean-arch-template` has only a flat use-case layer, and
-  `java-hex-arch-template`/`java-modular-monolith-template` have only a single
-  `@Service` per domain. The test for which layer a rule belongs in: would it still
-  hold if the delivery mechanism changed from REST to a CLI or scheduled job? Yes →
-  `domain/service/UserDomainService.java`. No → `application/service/UserApplicationService.java`.
-- **Repository interface + Spring type-based injection.** `domain/repository/UserRepository.java`
-  defines the contract; `infrastructure/repository/UserRepositoryImpl.java` implements
-  it and is injected into both services by type — no manual DI token, unlike the
-  NestJS template's `@Inject('IUserRepositoryPort')`.
-- **Four-way model separation.** Entity (`domain/model/entity/User.java`, a plain
-  POJO), Value Object (`domain/model/vo/UserValueObject.java`, a whitelist
-  constructor), Request Model, and Response Model are four distinct classes, converted
-  between by a single hand-written `UserMapper`.
-- **Domain entity vs. JPA entity.** `domain/model/entity/User.java` carries no
-  persistence annotations; `infrastructure/repository/UserJpaEntity.java` does. A
-  dedicated `UserEntityMapper` converts between them, so JPA never leaks into the
-  domain layer — an explicit fix over the NestJS reference template, where the TypeORM
-  decorators sit directly on the domain entity.
+This template is the only one in the family that splits Domain Service from
+Application Service as two distinct layers (`java-clean-arch-template` has only a
+flat use-case layer; `java-hex-arch-template`/`java-modular-monolith-template` have
+only a single `@Service` per domain). The test for which layer a rule belongs in:
+would it still hold if the delivery mechanism changed from REST to a CLI or scheduled
+job? Yes → `domain/service/UserDomainService.java`. No →
+`application/service/UserApplicationService.java`.
+
+A few other things worth knowing about the layout:
+
+- `domain/repository/UserRepository.java` defines the repository contract;
+  `infrastructure/repository/UserRepositoryImpl.java` implements it and gets injected
+  by type into both services — no manual DI token to bind.
+- Entity, Value Object, Request Model, and Response Model are four distinct classes,
+  converted between by a single hand-written `UserMapper`.
+- `domain/model/entity/User.java` carries no persistence annotations;
+  `infrastructure/repository/UserJpaEntity.java` does, and `UserEntityMapper` converts
+  between them so JPA never leaks into the domain layer.
 
 ## Project Structure
 

@@ -9,13 +9,9 @@ import jakarta.persistence.Table;
 
 /**
  * JPA entity, separate from {@link com.davidskyspace.onionddd.domain.model.entity.User}
- * so {@code jakarta.persistence.*} never leaks into the domain layer. Equivalent to the
- * NestJS template's {@code domain/Models/Entities/user.entity.ts} ({@code User}),
- * except there the TypeORM decorators sit directly on the domain entity; this is the
- * Java port's explicit fix for that coupling (spec section 3.3 / section 7). Table
- * name/columns match the demo schema in spec section 4. The table name is wrapped in
- * backticks so Hibernate quotes it per-dialect ({@code "user"} on H2/PostgreSQL,
- * {@code `user`} on MySQL): {@code user} is a reserved word in all three.
+ * so {@code jakarta.persistence.*} never leaks into the domain layer. The table name is
+ * backtick-quoted so Hibernate quotes it per-dialect — {@code user} is a reserved word
+ * in H2, PostgreSQL, and MySQL alike.
  */
 @Entity
 @Table(name = "`user`")

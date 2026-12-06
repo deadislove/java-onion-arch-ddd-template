@@ -16,10 +16,8 @@ import com.davidskyspace.onionddd.domain.model.response.UserResponseModel;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Full Spring context + real HTTP round trip over a random port (spec section 6),
- * equivalent to the NestJS template's {@code test/app.e2e-spec.ts}: controller ->
- * {@code UserApplicationService} -> {@code UserDomainService} -> {@code UserRepositoryImpl}
- * -> H2.
+ * Full Spring context + a real HTTP round trip over a random port: controller ->
+ * application service -> domain service -> repository -> H2.
  */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 class UserControllerE2ETest {

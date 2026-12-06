@@ -8,13 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.davidskyspace.onionddd.domain.model.entity.User;
 import com.davidskyspace.onionddd.domain.repository.UserRepository;
 
-/**
- * Implements {@link UserRepository} on top of Spring Data JPA, equivalent to the
- * NestJS template's {@code infrastructure/Repositories/user.repo.ts}
- * ({@code UserRepository implements IUserRepository}). Spring injects this wherever
- * {@code UserRepository} is requested by type (spec section 3.2); unlike the NestJS
- * version, no {@code user_interface} DI token string needs to be bound anywhere.
- */
+/** Implements {@link UserRepository} on top of Spring Data JPA. */
 @Repository
 public class UserRepositoryImpl implements UserRepository {
 

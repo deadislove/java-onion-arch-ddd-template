@@ -24,7 +24,7 @@ import static org.mockito.Mockito.when;
  * {@link UserRepository} and {@link UserDomainService}. Proves
  * {@link UserApplicationService} only orchestrates calls and maps DTOs — it delegates
  * the "username already taken" rule to {@link UserDomainService} rather than
- * re-checking it (spec section 6).
+ * re-checking it.
  */
 @ExtendWith(MockitoExtension.class)
 class UserApplicationServiceTest {

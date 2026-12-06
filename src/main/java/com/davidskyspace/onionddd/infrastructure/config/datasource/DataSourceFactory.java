@@ -5,16 +5,10 @@ import javax.sql.DataSource;
 import org.springframework.boot.jdbc.DataSourceBuilder;
 
 /**
- * Shared {@link DataSource}-building logic for every profile, equivalent to the NestJS
- * template's {@code infrastructure/database/database.factory.ts}
- * ({@code DatabaseFactory.createDatabaseConnection(dbType)}). The NestJS version
- * dispatches on a {@code dbType} string at runtime with a {@code switch}; Spring's
- * idiomatic equivalent is {@code @Profile}-scoped {@code @Bean} methods, so the
- * dispatch itself moved to {@link H2DataSourceConfig}, {@link PostgresDataSourceConfig},
- * and {@link MysqlDataSourceConfig} (one {@code @Profile} each). What stays here is the
- * one bit of actual duplication those three would otherwise repeat: building a
- * {@link DataSource} from a driver class name plus JDBC URL/credentials (spec section
- * 3.4).
+ * Shared {@link DataSource}-building logic for every profile. Dispatch between
+ * profiles lives in {@link H2DataSourceConfig}, {@link PostgresDataSourceConfig}, and
+ * {@link MysqlDataSourceConfig}; this just builds a {@link DataSource} from a driver
+ * class name plus JDBC URL/credentials, the one bit those three would otherwise repeat.
  */
 public final class DataSourceFactory {
 

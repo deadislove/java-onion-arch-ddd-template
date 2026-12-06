@@ -16,7 +16,7 @@ app:
 
 ---
 # h2 | postgres | mysql: selects both the matching XxxDataSourceConfig @Bean and the
-# connection settings below, equivalent to the NestJS template's DB_TYPE.
+# connection settings below.
 spring:
   config:
     activate:

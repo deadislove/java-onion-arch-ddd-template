@@ -1,12 +1,8 @@
 package ${package}.domain.model.entity;
 
 /**
- * Pure business Entity: plain POJO, no {@code jakarta.persistence.*} annotations.
- * Equivalent to the NestJS template's {@code domain/Models/Entities/user.entity.ts},
- * except there the TypeORM {@code @Entity}/{@code @Column} decorators sit directly on
- * this class (domain coupled to ORM). The Java port fixes that: persistence concerns
- * live only in {@link ${package}.infrastructure.repository.UserJpaEntity}
- * (spec section 3.3 / section 7).
+ * Plain POJO, no {@code jakarta.persistence.*} annotations — persistence concerns live
+ * only in {@link ${package}.infrastructure.repository.UserJpaEntity}.
  */
 public class User {
 

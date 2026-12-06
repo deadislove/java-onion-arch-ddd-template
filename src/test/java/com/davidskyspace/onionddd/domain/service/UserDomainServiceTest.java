@@ -19,8 +19,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Pure JUnit 5 + Mockito test: no Spring context, mocking only
- * {@link UserRepository}. Proves the "username already taken" invariant lives in the
- * Domain Service and holds regardless of delivery mechanism (spec section 6).
+ * {@link UserRepository}. Proves the "username already taken" invariant holds.
  */
 @ExtendWith(MockitoExtension.class)
 class UserDomainServiceTest {
