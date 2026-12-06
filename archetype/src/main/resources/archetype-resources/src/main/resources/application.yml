@@ -1,0 +1,51 @@
+server:
+  port: ${symbol_dollar}{SERVER_PORT:3000}
+
+spring:
+  application:
+    name: ${artifactId}
+  profiles:
+    active: ${symbol_dollar}{SPRING_PROFILES_ACTIVE:h2}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  default-category: ${symbol_dollar}{DEFAULT_CATEGORY:default}
+
+---
+# h2 | postgres | mysql: selects both the matching XxxDataSourceConfig @Bean and the
+# connection settings below, equivalent to the NestJS template's DB_TYPE.
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    url: ${symbol_dollar}{DB_URL:jdbc:h2:mem:onionddd;DB_CLOSE_DELAY=-1}
+    username: ${symbol_dollar}{DB_USERNAME:sa}
+    password: ${symbol_dollar}{DB_PASSWORD:}
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${symbol_dollar}{DB_URL:jdbc:postgresql://${symbol_dollar}{DB_HOST:localhost}:${symbol_dollar}{DB_PORT:5432}/${symbol_dollar}{DB_NAME:onionddd}}
+    username: ${symbol_dollar}{DB_USERNAME:onionddd}
+    password: ${symbol_dollar}{DB_PASSWORD:onionddd}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: ${symbol_dollar}{DB_URL:jdbc:mysql://${symbol_dollar}{DB_HOST:localhost}:${symbol_dollar}{DB_PORT:3306}/${symbol_dollar}{DB_NAME:onionddd}}
+    username: ${symbol_dollar}{DB_USERNAME:onionddd}
+    password: ${symbol_dollar}{DB_PASSWORD:onionddd}

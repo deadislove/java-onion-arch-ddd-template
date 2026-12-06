@@ -1,0 +1,28 @@
+# Other
+.claude/
+
+# Maven
+target/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+*.iws
+*.ipr
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+
+# Java
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*

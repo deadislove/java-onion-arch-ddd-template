@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archetype-descriptor xmlns="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.1.0"
+                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                       xsi:schemaLocation="http://maven.apache.org/plugins/maven-archetype-plugin/archetype-descriptor/1.1.0 http://maven.apache.org/xsd/archetype-descriptor-1.1.0.xsd"
+                       name="java-onion-arch-ddd-template">
+  <requiredProperties>
+    <!-- Not auto-provided by the modern fileset archetype descriptor, unlike the
+         legacy archetype.xml format, so it's declared explicitly: Velocity would
+         otherwise try to parse Spring's "${prop:default}" placeholders as its own
+         template syntax. src/main/java/** and src/main/resources/*.yml escape every
+         literal "${" as "${symbol_dollar}{" wherever it isn't package/groupId/artifactId/version. -->
+    <requiredProperty key="symbol_dollar">
+      <defaultValue>$</defaultValue>
+    </requiredProperty>
+  </requiredProperties>
+  <fileSets>
+    <fileSet filtered="true" encoding="UTF-8">
+      <directory>src/main/java</directory>
+      <includes>
+        <include>**/*.java</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" encoding="UTF-8">
+      <directory>src/test/java</directory>
+      <includes>
+        <include>**/*.java</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" encoding="UTF-8">
+      <directory>src/main/resources</directory>
+      <includes>
+        <include>**/*.yml</include>
+        <include>**/*.xml</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" encoding="UTF-8">
+      <directory></directory>
+      <includes>
+        <include>README.md</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" encoding="UTF-8">
+      <directory>docs</directory>
+      <includes>
+        <include>**/*.md</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="false" encoding="UTF-8">
+      <directory></directory>
+      <includes>
+        <include>Dockerfile</include>
+        <include>.dockerignore</include>
+        <include>docker-compose.h2.yml</include>
+        <include>docker-compose.mysql.yml</include>
+        <include>docker-compose.postgresql.yml</include>
+        <include>.gitignore</include>
+        <include>LICENSE</include>
+        <include>CODE_OF_CONDUCT.md</include>
+        <include>CONTRIBUTING.md</include>
+        <include>SECURITY.md</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="false" encoding="UTF-8">
+      <directory>.github</directory>
+      <includes>
+        <include>**/*.yml</include>
+      </includes>
+    </fileSet>
+  </fileSets>
+</archetype-descriptor>
