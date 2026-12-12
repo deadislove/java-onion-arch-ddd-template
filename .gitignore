@@ -1,5 +1,6 @@
 # Other
 .claude/
+specs/
 
 # Maven
 target/
